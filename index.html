@@ -11,119 +11,104 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
+/* スマホ表示専用。広い画面でも同じ1列のまま中央に出す */
 :root {
   --maroon: #6A1B2D;
   --maroon-dark: #43101C;
   --gold: #C8A24C;
-  --gold-text: #866518; /* 生成りの上の小さな文字用に濃くした金 */
+  --gold-text: #7A5B12; /* 生成りの上の小さな文字用に濃くした金 */
   --paper: #EFE6D5;
   --card: #FFFBF2;
   --ink: #2A1D1F;
-  --sub: #685B59;
-  --alert: #C2401A;
+  --sub: #4A3D3C;
+  --alert: #B53613;
   --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
   --mono: "Space Mono", "Zen Kaku Gothic New", "Hiragino Sans", monospace;
 }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
-body { background: var(--paper); color: var(--ink); font: 400 15px/1.75 var(--gothic); line-break: strict; }
-.page { max-width: 1000px; margin: 0 auto; padding: 32px 16px 48px; }
+body { background: var(--paper); color: var(--ink); font: 400 1.125rem/1.75 var(--gothic); line-break: strict; overflow-wrap: anywhere; }
+.page { max-width: 480px; margin: 0 auto; padding: 24px max(14px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
 h1, h2, h3, .serif { font-family: var(--mincho); font-weight: 700; line-height: 1.4; }
 h1, h2, h3 { text-wrap: balance; word-break: auto-phrase; }
-a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
-.label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; }
+.label { font-family: var(--mono); font-size: .875rem; letter-spacing: .04em; }
 .tag { color: var(--alert); font-weight: 700; white-space: nowrap; }
-.tag.tbd { color: #6F6878; }
+.tag.tbd { color: #5F5868; }
 .nb { white-space: nowrap; }
 
 /* 見出し */
-.head { display: grid; gap: 16px; }
+.head { display: grid; gap: 14px; }
 .head .label { color: var(--maroon); font-weight: 700; }
-h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
-.route { color: var(--sub); }
-.legend { list-style: none; padding: 12px 16px; background: var(--card); border-radius: 8px; font-size: 13px; }
+h1 { font-size: clamp(1.75rem, 8.6vw, 2.5rem); letter-spacing: .02em; }
+.legend { list-style: none; padding: 12px 14px; background: var(--card); border-radius: 10px; font-size: 1rem; }
 
 /* チケット */
-.ticket { margin-top: 24px; display: grid; filter: drop-shadow(0 6px 12px rgb(67 16 28 / .22)); }
-.pass { color: #fff; background: var(--maroon); border-radius: 14px 14px 0 0; padding: 24px 20px 34px; position: relative; }
-.pass::after { content: ""; position: absolute; inset: auto 0 14px; height: 6px; border: solid var(--gold); border-width: 2px 0 1px; }
-.pass .label { color: var(--gold); }
-.pass-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 4px 16px; padding-bottom: 18px; border-bottom: 1px solid rgb(200 162 76 / .6); }
-.train { font-size: 34px; letter-spacing: .08em; }
-.pass-kind b { display: block; color: var(--gold); font: 700 15px/1.6 var(--mono); letter-spacing: .16em; }
-.pass-kind { font-size: 12px; }
-.fromto { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 18px 0; }
-.station { font: 700 clamp(23px, 6.8vw, 40px)/1.3 var(--mono); }
-.fromto .serif { font-size: 17px; }
-.arrow { height: 12px; margin: 0 4px; color: var(--gold); background: linear-gradient(90deg, currentColor 60%, transparent 0) 0 5px / 12px 2px repeat-x; position: relative; }
+.ticket { margin-top: 20px; filter: drop-shadow(0 6px 12px rgb(67 16 28 / .22)); }
+.pass { color: #fff; background: var(--maroon); border-radius: 14px 14px 0 0; padding: 22px 18px 38px; position: relative; }
+.pass::after { content: ""; position: absolute; inset: auto 0 16px; height: 6px; border: solid var(--gold); border-width: 2px 0 1px; }
+.pass .label { color: #DDBB6C; }
+.train { font-size: 2.25rem; letter-spacing: .08em; padding-bottom: 12px; border-bottom: 1px solid rgb(200 162 76 / .6); }
+.fromto { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 16px 0 10px; }
+.station { font: 700 clamp(1.3rem, 6.8vw, 2rem)/1.3 var(--mono); }
+.fromto .serif { font-size: 1.125rem; }
+.arrow { height: 12px; min-width: 24px; color: var(--gold); background: linear-gradient(90deg, currentColor 60%, transparent 0) 0 5px / 12px 2px repeat-x; position: relative; }
 .arrow::after { content: ""; position: absolute; right: 0; top: 2px; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
-.via { font-size: 12px; text-align: center; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; padding: 14px 16px; background: var(--maroon-dark); border-radius: 10px; }
-.facts dt { color: var(--gold); font-size: 11px; line-height: 1.5; }
-.facts dd { font-weight: 700; line-height: 1.5; }
-.facts .tag { color: #FF9A73; font-size: 11px; }
-.facts .tag.tbd { color: #D8CDD0; font-size: inherit; }
-.stub { background: var(--card); border-radius: 0 0 14px 14px; border-top: 2px dashed var(--gold); padding: 24px 20px; position: relative; }
+.via { font-size: 1rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; padding: 14px 16px; background: var(--maroon-dark); border-radius: 10px; }
+.facts dt { color: #DDBB6C; font-size: .9375rem; line-height: 1.5; }
+.facts dd { font-size: 1.1875rem; font-weight: 700; line-height: 1.5; }
+.facts .tag { color: #FFA585; font-size: .9375rem; }
+.facts .tag.tbd { color: #E6DDE0; font-size: inherit; }
+.stub { background: var(--card); border-radius: 0 0 14px 14px; border-top: 2px dashed var(--gold); padding: 22px 18px; position: relative; }
 .stub::before, .stub::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); }
 .stub::before { left: -12px; } .stub::after { right: -12px; }
 .stub > .label:first-child { color: var(--maroon); font-weight: 700; }
-.stub .shop { font-size: 30px; letter-spacing: .04em; }
+.stub .shop { font-size: 2rem; letter-spacing: .04em; }
 .stub .kind { padding-bottom: 8px; border-bottom: 1px solid var(--gold); }
-.stub .time { color: var(--maroon); font: 700 26px/1.6 var(--mono); }
-.stub .where { color: var(--sub); font-size: 13px; }
-.barcode { width: 150px; height: 38px; margin: 16px 0 4px; background:
+.stub .time { color: var(--maroon); font: 700 1.875rem/1.6 var(--mono); }
+.stub .where { color: var(--sub); }
+.barcode { width: 150px; height: 34px; margin: 14px 0 4px; background:
   repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 8px, var(--ink) 8px 11px, transparent 11px 13px); }
 
 /* 行程 */
-.section { display: flex; align-items: baseline; gap: 12px; margin: 40px 0 16px; }
-.section .label { color: var(--maroon); font-weight: 700; letter-spacing: .16em; }
-.section h2 { font-size: 24px; }
-.legs { list-style: none; padding: 0; display: grid; gap: 12px; }
-.leg { display: grid; grid-template-columns: 92px 1fr; border-radius: 12px; overflow: hidden; background: var(--card); }
-.when { background: var(--maroon); color: #fff; padding: 16px 6px 16px 12px; border-right: 2px dashed var(--gold); }
-.when time { display: block; font: 700 21px/1.4 var(--mono); }
-.when span { display: block; color: #DDBB6C; font-size: 12px; line-height: 1.5; }
-.what { padding: 14px 16px 16px; min-width: 0; }
+.section { display: flex; align-items: baseline; gap: 12px; margin: 40px 0 14px; }
+.section .label { color: var(--maroon); font-weight: 700; letter-spacing: .12em; }
+.section h2 { font-size: 1.625rem; }
+.legs { list-style: none; padding: 0; display: grid; gap: 16px; }
+.leg { border-radius: 14px; overflow: hidden; background: var(--card); }
+.when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; background: var(--maroon); color: #fff; padding: 10px 18px; border-bottom: 2px dashed var(--gold); }
+.when time { font: 700 1.875rem/1.4 var(--mono); }
+.when span { font-weight: 700; }
+.what { padding: 14px 18px 20px; }
 .what .label { color: var(--gold-text); }
-.what h3 { font-size: 20px; margin: 2px 0 6px; }
+.what h3 { font-size: 1.4375rem; margin: 2px 0 8px; }
 .what h3 .tag { font-weight: inherit; }
-.what p { color: var(--sub); }
-.ways { display: grid; gap: 10px; }
-.ways dt { color: var(--maroon); font-weight: 700; }
+.what p:not(.label) { color: var(--sub); }
+.ways { display: grid; gap: 14px; }
+.ways dt { color: var(--maroon); font-weight: 700; font-size: 1.1875rem; }
 .ways dd { color: var(--sub); }
+.hops { margin: 0; padding-left: 1.5em; color: var(--sub); }
+.hops li { padding-left: .1em; }
+.hops li::marker { color: var(--maroon); font-weight: 700; }
+.hops + p { margin-top: 8px; }
+
+/* 地図ボタン（1場面に1つだけ） */
+.map { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; margin-top: 18px; padding: 10px 14px;
+  background: var(--maroon); color: #fff; border-radius: 12px; box-shadow: 0 3px 0 var(--maroon-dark);
+  font-size: 1.1875rem; font-weight: 700; line-height: 1.4; text-decoration: none; word-break: auto-phrase; }
+.map svg { flex: none; width: 26px; height: 26px; fill: #DDBB6C; }
+.map:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--maroon-dark); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 /* メモ */
 .memos { display: grid; gap: 16px; }
-.memo { background: var(--card); border: 1px dashed var(--gold); border-radius: 12px; padding: 20px; }
+.memo { background: var(--card); border: 1px dashed var(--gold); border-radius: 14px; padding: 18px; }
 .memo .label { color: var(--gold-text); font-weight: 700; }
-.memo h3 { font-size: 21px; margin-bottom: 12px; }
-.memo dl { display: grid; grid-template-columns: 5em 1fr; gap: 10px 8px; }
-.memo dt { color: var(--maroon); font-weight: 700; font-size: 14px; }
-
-@media (min-width: 760px) {
-  .page { padding: 48px 32px 64px; }
-  .head { grid-template-columns: 1fr auto; align-items: end; }
-  .ticket { grid-template-columns: 1fr 270px; }
-  .pass { border-radius: 14px 0 0 14px; padding: 32px 32px 44px; }
-  .facts { grid-template-columns: repeat(6, auto); justify-content: space-between; }
-  .stub { border-radius: 0 14px 14px 0; border-top: 0; border-left: 2px dashed var(--gold); padding: 32px 28px; }
-  .stub::before, .stub::after { left: -13px; right: auto; }
-  .stub::before { top: -12px; } .stub::after { top: auto; bottom: -12px; }
-  .leg { grid-template-columns: 158px 1fr; }
-  .when { padding: 20px; display: flex; flex-direction: column; justify-content: center; }
-  .when time { font-size: 28px; }
-  .what { padding: 18px 28px 20px; }
-  .what h3 { font-size: 22px; }
-  .ways > div { display: grid; grid-template-columns: 8.5em 1fr; }
-  .memos { grid-template-columns: 1fr 1fr; }
-  .memo { padding: 24px 28px; }
-}
-@media print {
-  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .leg, .memo, .ticket { break-inside: avoid; }
-}
+.memo h3 { font-size: 1.4375rem; margin-bottom: 10px; }
+.memo dt { color: var(--maroon); font-weight: 700; }
+.memo dd + dt { margin-top: 12px; }
+.memo a { display: inline-block; padding: 6px 0; color: var(--maroon); font-size: 1.25rem; font-weight: 700; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -133,7 +118,6 @@ h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
   <div>
     <p class="label">TRIP TICKET BOOK — No.001</p>
     <h1>京都 <span class="nb">日帰り旅の</span><span class="nb">しおり</span></h1>
-    <p class="route">高石 → 南海 → 近鉄 観光特急あをによし → 近鉄京都 → 東華菜館でランチ → 京都文化博物館（仮）</p>
   </div>
   <ul class="legend">
     <li><span class="tag">［推定］</span>調べた情報からの仮の値</li>
@@ -144,13 +128,8 @@ h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
 
 <section class="ticket" aria-label="チケット">
   <div class="pass">
-    <div class="pass-top">
-      <div>
-        <p class="label">KINTETSU LIMITED EXPRESS <span class="nb">近鉄 観光特急</span></p>
-        <p class="train serif">あをによし</p>
-      </div>
-      <p class="pass-kind"><b>BOARDING PASS</b>乗車券・特急券・特別車両券</p>
-    </div>
+    <p class="label">KINTETSU LIMITED EXPRESS <span class="nb">近鉄 観光特急</span></p>
+    <p class="train serif">あをによし</p>
     <div class="fromto">
       <div>
         <p class="label">FROM</p>
@@ -165,7 +144,7 @@ h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
       </div>
     </div>
     <p class="via">なんば乗換 ・ 近鉄奈良経由</p>
-    <dl class="facts" style="margin-top:14px">
+    <dl class="facts">
       <div><dt>日付</dt><dd><span class="tag tbd">［未定］</span></dd></div>
       <div><dt>人数</dt><dd>大人 2名</dd></div>
       <div><dt>高石発</dt><dd>8:20<span class="tag">［推定］</span></dd></div>
@@ -217,9 +196,10 @@ h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
       <p class="label">STEP 4 市内移動</p>
       <h3>近鉄京都駅 → 四条河原町</h3>
       <dl class="ways">
-        <div><dt>【電車】約20分</dt><dd>地下鉄烏丸線で「四条」へ（2駅）→ 阪急「烏丸」から「京都河原町」へ（1駅）→ 徒歩1分</dd></div>
-        <div><dt>【バス】約25分</dt><dd>京都駅前から市バス4・17・205系統で「四条河原町」へ（約15〜20分）→ 徒歩約4分<span class="tag">［推定］</span></dd></div>
+        <div><dt>【電車】約20分</dt><dd><ol class="hops"><li>地下鉄烏丸線で「四条」へ（2駅）</li><li>阪急「烏丸」から「京都河原町」へ（1駅）</li><li>徒歩1分</li></ol></dd></div>
+        <div><dt>【バス】約25分</dt><dd><ol class="hops"><li>京都駅前から市バス4・17・205系統で「四条河原町」へ（約15〜20分）</li><li>徒歩約4分<span class="tag">［推定］</span></li></ol></dd></div>
       </dl>
+      <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9D%B1%E8%8F%AF%E8%8F%9C%E9%A4%A8+%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%96%8E%E8%97%A4%E7%94%BA140-2&amp;travelmode=transit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg><span>東華菜館への行き方を見る</span></a>
     </div>
   </li>
   <li class="leg">
@@ -236,6 +216,7 @@ h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
       <p class="label">STEP 6 MUSEUM</p>
       <h3>京都文化博物館を散策<span class="tag">（仮）</span></h3>
       <p>東華菜館から三条高倉まで徒歩約15分。赤レンガの旧日本銀行京都支店（別館）も見どころ。開館10:00〜19:30、特別展は〜18:00、月曜休館<span class="tag">［要確認］</span> 時刻は<span class="tag">［推定］</span></p>
+      <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E4%BA%AC%E9%83%BD%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8+%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%89%E6%9D%A1%E9%AB%98%E5%80%89&amp;travelmode=walking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg><span>博物館への行き方を見る</span></a>
     </div>
   </li>
   <li class="leg">
@@ -243,7 +224,9 @@ h1 { font-size: clamp(30px, 8.4vw, 46px); letter-spacing: .04em; }
     <div class="what">
       <p class="label">STEP 7 RETURN 帰り</p>
       <h3>京都文化博物館<span class="tag">（仮）</span>→ 高石（帰り）</h3>
-      <p>徒歩約7分で阪急「烏丸」へ → 阪急京都線 特急で大阪梅田（約45分）→ 地下鉄御堂筋線でなんば（約10分）→ 南海本線で高石（約25分）。乗り換え込みで約1時間45分、高石着17:15ごろ。時刻は<span class="tag">［推定］</span></p>
+      <ol class="hops"><li>徒歩約7分で阪急「烏丸」へ</li><li>阪急京都線 特急で大阪梅田（約45分）</li><li>地下鉄御堂筋線でなんば（約10分）</li><li>南海本線で高石（約25分）</li></ol>
+      <p>乗り換え込みで約1時間45分、高石着17:15ごろ。時刻は<span class="tag">［推定］</span></p>
+      <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%98%AA%E6%80%A5+%E7%83%8F%E4%B8%B8%E9%A7%85+%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA&amp;travelmode=walking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg><span>阪急 烏丸駅への行き方を見る</span></a>
     </div>
   </li>
 </ol>
